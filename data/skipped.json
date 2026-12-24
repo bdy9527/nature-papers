@@ -134,5 +134,69 @@
     "title": "In situ profiling of plasma cell clonality with image-based single-cell transcriptomics",
     "type": "Article",
     "url": "https://www.nature.com/articles/s41592-026-03296-3"
+  },
+  "s41592-026-03351-z": {
+    "journal": "NMeth",
+    "type": "Resource",
+    "title": "Multimodal reference brain atlas of adult Danionella cerebrum",
+    "url": "https://www.nature.com/articles/s41592-026-03351-z",
+    "date": "2026-12-23",
+    "reason": "实验资源：基于成像与标记基因构建的玻璃鱼成体多模态脑参考图谱，非计算方法且与 AI4S 相关度低"
+  },
+  "s41592-026-03363-9": {
+    "journal": "NMeth",
+    "type": "Article",
+    "title": "mTRACE: modification-enabled tracking of RNA-associated cellular events",
+    "url": "https://www.nature.com/articles/s41592-026-03363-9",
+    "date": "2026-12-22",
+    "reason": "实验技术：筛选 RNA 甲基转移酶 M.EcoGII 实现活细胞 RNA 事件分子记录（mTRACE）"
+  },
+  "s41592-026-03316-2": {
+    "journal": "NMeth",
+    "type": "Review Article",
+    "title": "Modern genetic near-infrared probes powering deep multimodal imaging and multiplexed biosensing",
+    "url": "https://www.nature.com/articles/s41592-026-03316-2",
+    "date": "2026-12-21",
+    "reason": "实验技术综述：基因编码近红外荧光与光声探针及其多模态活体成像应用综述"
+  },
+  "s41592-026-03394-2": {
+    "journal": "NMeth",
+    "type": "Article",
+    "title": "Optopharmacological tools for spatiotemporal control of oxytocin signaling in the central nervous system and periphery",
+    "url": "https://www.nature.com/articles/s41592-026-03394-2",
+    "date": "2026-12-16",
+    "reason": "实验技术：用于体内外调控催产素信号的光药理学笼锁肽工具"
+  },
+  "s41592-026-03300-w": {
+    "journal": "NMeth",
+    "type": "Analysis",
+    "title": "EVOKE: a guiding tool for the selection of methods to prepare extracellular vesicles from human biofluids",
+    "url": "https://www.nature.com/articles/s41592-026-03300-w",
+    "date": "2026-12-16",
+    "reason": "实验技术评测：系统比较体液细胞外囊泡湿实验制备方案的选型数据库 EVOKE，非计算方法"
+  },
+  "s41592-026-03360-y": {
+    "journal": "NMeth",
+    "type": "Article",
+    "title": "Large-scale single-cell long-read genomics enables high-resolution microbiome profiling",
+    "url": "https://www.nature.com/articles/s41592-026-03360-y",
+    "date": "2026-12-16",
+    "reason": "实验技术：基于渗透性水凝胶微胶囊的单细胞长读长微生物组测序方法 CAP-seq"
+  },
+  "s41592-026-03326-0": {
+    "journal": "NMeth",
+    "type": "Brief Communication",
+    "title": "REFLEX: massively scalable single-cell immune repertoire and multiomic profiling",
+    "url": "https://www.nature.com/articles/s41592-026-03326-0",
+    "date": "2026-12-15",
+    "reason": "实验技术：高通量单细胞免疫组库与多组学测序方法 REFLEX"
+  },
+  "s41592-026-03393-3": {
+    "journal": "NMeth",
+    "type": "Brief Communication",
+    "title": "High-contrast photo-crosslinking MS of dynamic protein complexes",
+    "url": "https://www.nature.com/articles/s41592-026-03393-3",
+    "date": "2026-12-15",
+    "reason": "实验技术：用于解析动态蛋白复合体构象的光交联质谱化学方法"
   }
 }

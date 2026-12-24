@@ -1,4 +1,25 @@
 {
+  "s41592-026-03350-0": {
+    "article_id": "s41592-026-03350-0",
+    "doi": "10.1038/s41592-026-03350-0",
+    "url": "https://www.nature.com/articles/s41592-026-03350-0",
+    "journal": "NMeth",
+    "type": "Resource",
+    "category": "research",
+    "title_en": "Comprehensive atomic-scale 3D viral–host protein interactomes dissect key mechanisms of viral pathogenesis",
+    "title_zh": "原子尺度三维病毒–宿主蛋白互作组资源及其致病机制解析",
+    "authors": "Le Li、Priyamvada Guha Roy、Haiyuan Yu",
+    "published": "2026-12-23",
+    "added": "2026-12-24",
+    "open_access": false,
+    "basis": "摘要",
+    "field": "计算结构生物学 / 病毒–宿主蛋白互作结构资源",
+    "problem": "约 99% 已通过实验验证的病毒–宿主蛋白相互作用缺乏原子尺度三维结构信息，阻碍了病毒致病与免疫逃逸机制的定量解析。",
+    "experiments": "研究利用 AlphaFold-Multimer 预测了横跨 33 个病毒科的 11,666 对病毒–宿主蛋白相互作用的三维结构，构建并开放原子尺度三维病毒–宿主蛋白互作组数据库（https://3d-viralhuman.yulab.org）；结合群体遗传数据分析发现病毒互作界面保守性低于非界面区，依据 E6–KPNA2 结合模式聚类可区分高危与低危致癌型 HPV，并揭示 HSV UL37 破坏 TRAF6–MAVS 信号体抑制抗病毒免疫的机制。摘要未给出结构预测精度定量指标或湿实验验证信息。",
+    "relevance": "中",
+    "relevance_note": "大规模应用 AlphaFold-Multimer 构建的跨病毒科三维互作结构数据库，可作为 AI 蛋白复合物建模与机制挖掘的结构资源。",
+    "commentary": []
+  },
   "s42256-026-01346-1": {
     "article_id": "s42256-026-01346-1",
     "doi": "10.1038/s42256-026-01346-1",
@@ -18,6 +39,48 @@
     "experiments": "NetworkVI 将基因共调控网络（TAD）与 Gene Ontology 等结构化本体直接嵌入编码器，并在 NeurIPS 2021 CITE-seq BMMC 等双/三模态数据上测试：在 scIB 整合指标上默认配置达 0.544 ± 0.019，且生物方差保留得分领先对比方法；迁移映射与模态插补优于 MultiVI，并可解析免疫衰老与 Perturb-CITE-seq 黑色素瘤中与 CD58 缺失相关的候选免疫逃逸机制。未报告新增湿实验验证。",
     "relevance": "高",
     "relevance_note": "把领域知识图谱/本体作为稀疏归纳偏置嵌入 VAE，对 AI for Science 的可解释建模有直接借鉴意义。",
+    "commentary": []
+  },
+  "s41592-026-03283-8": {
+    "article_id": "s41592-026-03283-8",
+    "doi": "10.1038/s41592-026-03283-8",
+    "url": "https://www.nature.com/articles/s41592-026-03283-8",
+    "journal": "NMeth",
+    "type": "Article",
+    "category": "research",
+    "title_en": "Cellpose4: improved generalization for biological segmentation",
+    "title_zh": "Cellpose4：融合视觉基础模型实现强泛化生物图像分割",
+    "authors": "Marius Pachitariu、Michael Rariden、Carsen Stringer",
+    "published": "2026-12-22",
+    "added": "2026-12-24",
+    "open_access": true,
+    "basis": "全文",
+    "field": "计算成像 / 生物图像分割 / 视觉基础模型迁移",
+    "problem": "现有细胞分割模型在同分布数据集上表现良好，但面对新组织、新染色或新显微成像条件时分布外泛化不足，且常需手动指定通道顺序与细胞直径。",
+    "experiments": "Cellpose4 去除 SAM v1 解码器或直接复用 DINO v3 编码器（305M/303M 参数）预测 Cellpose 向量流场，在涵盖 22,826 张图像、3,341,254 个 ROI 的多源数据集上微调并引入通道随机置换、多尺度与噪声模糊增强。在分布外 Cellpose 测试集（n = 67）上，CellposeSAM 与 CellposeDINO 错误率降至 0.168 与 0.164，显著低于人工标注者间误差 0.257（理论下界 0.128）及 Cellpose3（0.292）、CellSAM（0.328）与 MicroSAM（0.264），并在未训练过的 PlantSeg 和 BlastoSPIM 2D/3D 微调任务中保持领先。未报告新增湿实验验证。",
+    "relevance": "高",
+    "relevance_note": "展示了如何将大型视觉基础模型（SAM/DINO）改造为高鲁棒性科学图像分割骨干网络，分布外泛化与少样本微调表现突出。",
+    "commentary": []
+  },
+  "s41592-026-03256-x": {
+    "article_id": "s41592-026-03256-x",
+    "doi": "10.1038/s41592-026-03256-x",
+    "url": "https://www.nature.com/articles/s41592-026-03256-x",
+    "journal": "NMeth",
+    "type": "Analysis",
+    "category": "research",
+    "title_en": "Evaluating variant effect prediction across viruses",
+    "title_zh": "EVEREST：病毒变异效应预测模型评估与无实验数据可靠性校准框架",
+    "authors": "Sarah Gurev、Noor Youssef、Debora S. Marks",
+    "published": "2026-12-22",
+    "added": "2026-12-24",
+    "open_access": true,
+    "basis": "全文",
+    "field": "计算生物学 / 蛋白语言模型评测 / 病毒演化预测",
+    "problem": "基于演化数据的变异效应预测模型常被用于病毒监测与疫苗设计，但缺乏针对病毒的专项系统评测，也难以在缺乏实验数据时判断模型预测是否可信。",
+    "experiments": "EVEREST 汇编横跨 11 个病毒科的 45 个深层突变扫描（DMS）数据集（逾 34 万个突变）与 31 个真实病毒演化预测分支（SARS-CoV-2、HIV、甲型流感 H3N2/H1N1），系统评测 11 个序列比对、蛋白语言模型（PLM）与混合模型。结果显示单序列 PLM 因病毒在训练库中占比不足 1%（聚类后仅约 1:550 有效序列）而普遍弱于简单比对基线 PSSM，而混合模型 SaProt–EVE 与 TranceptEVE 在 DMS 基准上显著领先所有对比模型（P < 0.005）。研究进一步以 Neff@90% ID > 30 与缩放伪困惑度（PPPL）标定可靠性阈值，发现逾半数 WHO 重点大流行威胁病毒目前难以可靠预测。未报告新增湿实验。",
+    "relevance": "高",
+    "relevance_note": "揭示蛋白语言模型在病毒分布外场景下的训练数据偏差，并提出无标签下的模型置信度校准范式，对科学基础模型评测极具启发。",
     "commentary": []
   },
   "s42256-026-01366-x": {
@@ -83,6 +146,132 @@
     "relevance_note": "与分子生成、结构预测及测试时采样引导直接相关。",
     "commentary": []
   },
+  "s41592-026-03396-0": {
+    "article_id": "s41592-026-03396-0",
+    "doi": "10.1038/s41592-026-03396-0",
+    "url": "https://www.nature.com/articles/s41592-026-03396-0",
+    "journal": "NMeth",
+    "type": "Registered Report",
+    "category": "research",
+    "title_en": "Systematic evaluation of super-resolution methods in spatial transcriptomics",
+    "title_zh": "空间转录组组织学引导超分辨率计算方法的系统评测",
+    "authors": "Tianyi Gu、Xinwang Yang、Zhiyuan Yuan",
+    "published": "2026-12-21",
+    "added": "2026-12-24",
+    "open_access": false,
+    "basis": "摘要",
+    "field": "计算生物学 / 空间转录组超分辨率 / 基准评测",
+    "problem": "高分辨率空间转录组在大面积组织上成本高昂，组织学图像引导的计算超分辨率方法缺乏跨平台、跨场景的统一基准评测。",
+    "experiments": "该注册报告基于来自 3 个平台的 13 套高分辨率空间转录组数据集模拟低分辨率输入，系统评估组织学引导超分辨率方法的预测精度、可扩展性与易用性，覆盖已测区域内插补、未测区域外推、跨相邻切片预测以及对输入分辨率和转录本漏检的敏感性；结果显示预测效果受基因表达水平与空间模式驱动，且更细的输入分辨率并不总能提升性能（受空间特异性与每点转录本计数权衡影响）。摘要未给出具体参评模型名称、定量指标数字及湿实验验证信息。",
+    "relevance": "中",
+    "relevance_note": "针对多模态组织学超分辨率计算方法的规范化基准评测，有助于厘清此类生成/插补模型在空间组学中的真实适用边界。",
+    "commentary": []
+  },
+  "s41592-026-03390-6": {
+    "article_id": "s41592-026-03390-6",
+    "doi": "10.1038/s41592-026-03390-6",
+    "url": "https://www.nature.com/articles/s41592-026-03390-6",
+    "journal": "NMeth",
+    "type": "Article",
+    "category": "research",
+    "title_en": "Accurate and fast segmentation of filaments and membranes in micrographs and tomograms with TARDIS-EM",
+    "title_zh": "TARDIS-EM：基于几何 Transformer 的电镜微丝与膜结构快速实例分割框架",
+    "authors": "Robert Kiewisz、Gunar Fabig、Tristan Bepler",
+    "published": "2026-12-21",
+    "added": "2026-12-24",
+    "open_access": true,
+    "basis": "全文",
+    "field": "结构生物学成像 / 冷冻电镜分割 / 几何等变深度学习",
+    "problem": "冷冻电镜与电子断层扫描中微丝和膜结构的实例级标注常需数天至数月人工，现有工具多局限于语义分割或缺乏跨像素尺寸与成像模态的通用性。",
+    "experiments": "TARDIS-EM 先用双解码器卷积网络 FNet 执行语义分割并骨架化提取点云，再通过 SO(n) 等变几何图 Transformer（DIST）与图割完成实例分离。在自建手工标注基准上，3D 微管实例分割 mCov 达 0.72（Amira 为 0.42）、F1 为 0.61（Amira 为 0.17）；3D 膜实例分割 mCov 达 0.73（MemBrain-seg V2 为 0.33）；还将 Chan Zuckerberg Imaging Institute 数据门户逾 13,000 个断层图的标注时间从数月缩至分钟级，并无需微调泛化至 TMV 丝状体。未报告新增湿实验验证。",
+    "relevance": "高",
+    "relevance_note": "将双解码器 CNN 语义分割与 SO(n) 等变几何图 Transformer 实例聚类结合，为高通量冷冻电镜定量分析提供了开源基础设施。",
+    "commentary": []
+  },
+  "s41592-026-03389-z": {
+    "article_id": "s41592-026-03389-z",
+    "doi": "10.1038/s41592-026-03389-z",
+    "url": "https://www.nature.com/articles/s41592-026-03389-z",
+    "journal": "NMeth",
+    "type": "Article",
+    "category": "research",
+    "title_en": "Boltz-1: democratizing biomolecular interaction modeling",
+    "title_zh": "Boltz-1：完全开源、接近 AlphaFold3 精度的生物分子复合物结构预测模型",
+    "authors": "Jeremy Wohlwend、Gabriele Corso、Regina Barzilay",
+    "published": "2026-12-21",
+    "added": "2026-12-24",
+    "open_access": true,
+    "basis": "全文",
+    "field": "计算结构生物学 / 生物分子复合物预测 / 扩散生成模型",
+    "problem": "AlphaFold3 等全原子生物分子共折叠模型受限于商业许可且未公开训练管线，同时现有深度学习结构预测模型常出现原子碰撞与手性错误等物理失真问题。",
+    "experiments": "Boltz-1 基于 2021 年 9 月 30 日前 PDB 结构与 270,000 个 AlphaFold2 单体结构（128 张 A100 训练 20 天）构建 MIT 开源模型，并提出推理期物理引导 Boltz-steering（即 Boltz-1x）与结合口袋条件控制。在 2024 年 PDB 新基准上，Boltz-1/Boltz-1x 蛋白链内 lDDT 均达 0.85（AlphaFold3 为 0.87）、配体–蛋白界面 lDDT 为 0.66/0.65（AlphaFold3 为 0.69，Chai-1/Protenix 为 0.63–0.64）；结合口袋条件与引导使配体界面 lDDT 从 0.515 提至 0.59，PoseBusters 物理合规率由 Boltz-1 的 43%、AlphaFold3 的 58% 跃升至 Boltz-1x 的 97%。未报告本文新增湿实验（后续衍生模型 BoltzGen 已在无已知结合剂靶点上获实验验证）。",
+    "relevance": "高",
+    "relevance_note": "首个 MIT 开源且精度逼近 AlphaFold3 的生物分子复合物预测模型，其推理期物理引导机制 Boltz-steering 对科学生成模型极具借鉴价值。",
+    "commentary": []
+  },
+  "s41592-026-03381-7": {
+    "article_id": "s41592-026-03381-7",
+    "doi": "10.1038/s41592-026-03381-7",
+    "url": "https://www.nature.com/articles/s41592-026-03381-7",
+    "journal": "NMeth",
+    "type": "Article",
+    "category": "research",
+    "title_en": "Precise calcium-to-spike inference using biophysical generative models",
+    "title_zh": "C-SPIKES：基于生物物理生成模型的高精度钙成像脉冲推断框架",
+    "authors": "Gerard Joey Broussard、Giovanni Diana、Samuel S.-H. Wang",
+    "published": "2026-12-21",
+    "added": "2026-12-24",
+    "open_access": true,
+    "basis": "全文",
+    "field": "计算神经科学 / 生物物理生成模型 / 脉冲序列推断",
+    "problem": "钙指示剂（如 GCaMP）的非线性动力学与活动依赖性衰减减慢会扭曲荧光信号，而真实电生理配对数据稀缺，限制了钙成像脉冲推断的精度与泛化性。",
+    "experiments": "作者结合离体停流荧光测定与小脑颗粒细胞双光子记录，揭示高频脉冲后 jGCaMP8f 衰减可减慢约 3 倍，据此建立多状态生物物理 GCaMP 模型并提出 C-SPIKES 框架：利用贝叶斯序贯蒙特卡洛（Biophys SMC）从短时无标签记录中反演细胞钙参数，再合成带标签数据训练神经解码器（Biophys ML）。在 Janelia jGCaMP8f 真实基准（142 段兴奋性、12 段抑制性记录）上，两类方法的时间相关系数在两类神经元上均显著优于 MLspike、CASCADE 与 ENS2（Holm 校正 P ≤ 1.11 × 10^-21，效应量 d_z 1.12–2.13），并在兴奋性神经元上优于 PGBAR（d_z = 0.91/0.71）。含指示剂动力学停流与离体切片测定，未报告针对解码预测的新增湿实验。",
+    "relevance": "高",
+    "relevance_note": "以机理清晰的生物物理生成模型反演参数并合成训练集来驱动神经网络解码器，是物理机理与机器学习融合的典范工作。",
+    "commentary": []
+  },
+  "s41592-026-03322-4": {
+    "article_id": "s41592-026-03322-4",
+    "doi": "10.1038/s41592-026-03322-4",
+    "url": "https://www.nature.com/articles/s41592-026-03322-4",
+    "journal": "NMeth",
+    "type": "Article",
+    "category": "research",
+    "title_en": "An agentic AI spatial molecular foundation model of the brain",
+    "title_zh": "FuseMap / molCCF：融合多平台空间转录组与智能体 AI 的小鼠脑空间分子基础模型",
+    "authors": "Yichun He、Hao Sheng、Xiao Wang",
+    "published": "2026-12-21",
+    "added": "2026-12-24",
+    "open_access": false,
+    "basis": "摘要",
+    "field": "计算生物学 / 空间转录组学 / 自监督空间基础模型",
+    "problem": "单套空间转录组图谱在组织覆盖范围、空间分辨率与基因通量上各自受限，且缺乏跨技术平台的统一表征与坐标系整合。",
+    "experiments": "FuseMap 采用自监督深度学习框架整合 7 套大规模小鼠脑空间图谱，共覆盖 1,860 万个细胞/位点、26,665 个基因与 434 张组织切片，构建统一分子公共坐标框架（molCCF），用于细胞类型与脑区注释对齐、全转录组空间基因插补、靶向基因面板设计与新数据映射，并结合智能体 AI 系统支持图谱探索与跨物种、衰老、神经退行性及胚胎多器官分析。摘要未给出定量评估指标、基线对比数字及湿实验验证信息。",
+    "relevance": "高",
+    "relevance_note": "构建跨平台大规模空间转录组基础模型并与智能体 AI 探索系统结合，是单细胞与空间多组学 AI 基础模型的重要进展。",
+    "commentary": []
+  },
+  "s41592-026-03293-6": {
+    "article_id": "s41592-026-03293-6",
+    "doi": "10.1038/s41592-026-03293-6",
+    "url": "https://www.nature.com/articles/s41592-026-03293-6",
+    "journal": "NMeth",
+    "type": "Analysis",
+    "category": "research",
+    "title_en": "Template-based RNA structure prediction advanced through a blind code competition",
+    "title_zh": "Kaggle 盲测竞赛与 RNAPro：结合模板检索与深度学习推动 RNA 三维结构预测",
+    "authors": "Youhan Lee、Shujun He、Rhiju Das",
+    "published": "2026-12-21",
+    "added": "2026-12-24",
+    "open_access": true,
+    "basis": "全文",
+    "field": "计算结构生物学 / RNA 三维结构预测 / 盲测基准",
+    "problem": "从序列全自动预测 RNA 三维结构长期落后于人类专家交互建模，现有深度学习模型在未公开结构上的泛化能力仍有明显短板。",
+    "experiments": "研究组织超过 1,700 支队伍在 43 个未公开结构上开展 Kaggle 盲测竞赛，以 TM-align（>0.45 视为正确全局折叠）评估。前三名方案在公开榜取得 0.671、0.653、0.615（Vfold 人类专家基线为 0.462），并在 10 个 RNA-Puzzles 私有靶标上接近 Vfold（0.491 对 0.507）；排名前两位的策略均以非深度学习的三维模板建模（TBM）为核心。作者赛后将 TBM 模板检索、rMSA 与基础模型 RNet2 特征融入 Protenix 构建 RNAPro，在 20 个私有靶标上达到平均 TM-align 0.648，优于各单项竞赛算法。未报告新增湿实验。",
+    "relevance": "高",
+    "relevance_note": "通过严格时间划分盲测揭示三维模板检索与深度学习结合对 RNA 结构预测的关键增益，为科学大模型与检索增强提供直接证据。",
+    "commentary": []
+  },
   "s43588-026-01102-w": {
     "article_id": "s43588-026-01102-w",
     "doi": "10.1038/s43588-026-01102-w",
@@ -102,7 +291,14 @@
     "experiments": "把每个细胞当作虚拟环境里的智能体，用 PPO 训练细胞的运动，再用于空间/跨模态插补、时间插值和 in silico 基因敲低。数据包括模拟数据、小鼠皮层、trametinib 处理的细胞系和果蝇胚胎。空间插补 MSE 为 0.042，三个对比方法在 0.066～0.108；扰动预测 Pearson delta 为 0.650，CPA 为 −0.092，GEARS 为 0.414。没有做湿实验验证。期刊页面没能读到，这部分细节来自检索到的 bioRxiv 预印本，可能与正式版不同。",
     "relevance": "高",
     "relevance_note": "用多智能体强化学习建虚拟细胞模型、做扰动预测，是 AI 虚拟细胞方向的新思路。",
-    "commentary": []
+    "commentary": [
+      {
+        "kind": "News & Views",
+        "title": "Setting cell snapshots in motion",
+        "url": "https://www.nature.com/articles/s43588-026-01110-w",
+        "date": "2026-12-21"
+      }
+    ]
   },
   "s42256-026-01361-2": {
     "article_id": "s42256-026-01361-2",
@@ -634,7 +830,14 @@
     "experiments": "指出 MAPseq 数据多峰、过离散、稀疏且脑间差异明显，直接合并会使群体结论有偏。HBMAP 把条形码分配建模为多项分布，再用层级狄利克雷-多项混合模型直接建模计数，同时做聚类与不确定性刻画，并可生成合成数据用于模型评估与实验设计。应用于已发表的视觉与听觉皮层数据，复现已知投射模式、发现被忽略的模式，稳健性与可解释性优于多项与狄利克雷-多项模型。无新的湿实验。",
     "relevance": "中",
     "relevance_note": "不以 AI 为核心，但为过离散计数数据提供了可借鉴的层级贝叶斯建模范式。",
-    "commentary": []
+    "commentary": [
+      {
+        "kind": "Research Briefing",
+        "title": "Uncovering diversity in brain wiring from noisy sequencing data",
+        "url": "https://www.nature.com/articles/s41592-026-03355-9",
+        "date": "2026-12-16"
+      }
+    ]
   },
   "s42256-026-01363-0": {
     "article_id": "s42256-026-01363-0",
@@ -719,7 +922,14 @@
     "experiments": "QET（charge-equilibrated TensorNet）用解析可解的电荷平衡方案使计算随体系线性标度。材料性质基准上与最先进基础势相当，但在静电主导体系给出定性不同结果：复现 NaCl–CaCl₂ 离子液体的结构与密度、Ge₁Sb₂Te₄ 相变存储材料的结晶，均为电荷无关势所遗漏；微调后刻画 Li–Li₆PS₅Cl 固态电解质界面反应并支持施加电化学电位。预印本给出 MatQ 上能量 MAE 12 meV/atom、力 65 meV/Å（同架构 TensorNet 为 17 / 66）。实验细节来自预印本，可能与正式版不同。",
     "relevance": "高",
     "relevance_note": "为电化学界面、离子液体、相变材料等静电主导体系提供可放大的通用势。",
-    "commentary": []
+    "commentary": [
+      {
+        "kind": "News & Views",
+        "title": "Learning charges without a global solver",
+        "url": "https://www.nature.com/articles/s43588-026-01083-w",
+        "date": "2026-12-16"
+      }
+    ]
   },
   "s41592-026-03392-4": {
     "article_id": "s41592-026-03392-4",
