@@ -1,0 +1,114 @@
+{
+  "s41592-026-03379-1": {
+    "date": "2026-12-20",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03373-7",
+    "title": "Personalized genome references help identify hidden somatic structural variants",
+    "url": "https://www.nature.com/articles/s41592-026-03379-1"
+  },
+  "s41592-026-03352-y": {
+    "date": "2026-12-17",
+    "kind": "News & Views",
+    "target": "s41592-026-03353-x",
+    "title": "Long-read RNA sequencing comes of age",
+    "url": "https://www.nature.com/articles/s41592-026-03352-y"
+  },
+  "s41592-026-03411-4": {
+    "date": "2026-12-17",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03410-5",
+    "title": "An efficient, effective and interpretable protein language model using sparse experts",
+    "url": "https://www.nature.com/articles/s41592-026-03411-4"
+  },
+  "s41592-026-03331-3": {
+    "date": "2026-12-17",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03326-0",
+    "title": "REFLEX enables targeted mRNA capture with massively scaled profiling of cell states",
+    "url": "https://www.nature.com/articles/s41592-026-03331-3"
+  },
+  "s41592-026-03347-9": {
+    "date": "2026-12-10",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03348-8",
+    "title": "Linking macroscale neuroimaging to microscale cellular atlases",
+    "url": "https://www.nature.com/articles/s41592-026-03347-9"
+  },
+  "s41592-026-03286-5": {
+    "date": "2026-12-08",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03248-x",
+    "title": "Mapping cell membranes by connecting electron microscopy data and simulations",
+    "url": "https://www.nature.com/articles/s41592-026-03286-5"
+  },
+  "s41592-026-03294-5": {
+    "date": "2026-12-07",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03292-7",
+    "title": "Deep learning charts the excitation–inhibition balance of the brain throughout the lifespan",
+    "url": "https://www.nature.com/articles/s41592-026-03294-5"
+  },
+  "s42256-026-01365-y": {
+    "date": "2026-12-03",
+    "kind": "News & Views",
+    "target": "s42256-026-01326-5",
+    "title": "AI in materials science: universal charge densities for electronic structure calculations",
+    "url": "https://www.nature.com/articles/s42256-026-01365-y"
+  },
+  "s42256-026-01351-4": {
+    "date": "2026-12-03",
+    "kind": "News & Views",
+    "target": "s42256-026-01332-7",
+    "title": "A new scaling law for biological foundation models",
+    "url": "https://www.nature.com/articles/s42256-026-01351-4"
+  },
+  "s41592-026-03357-7": {
+    "date": "2026-12-02",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03358-6",
+    "title": "A foundation model with applications in super-resolution STED microscopy",
+    "url": "https://www.nature.com/articles/s41592-026-03357-7"
+  },
+  "s41592-026-03307-3": {
+    "date": "2026-11-30",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03306-4",
+    "title": "Expanding the enzymatic toolkit for recording RNA fate",
+    "url": "https://www.nature.com/articles/s41592-026-03307-3"
+  },
+  "s43588-026-01109-3": {
+    "date": "2026-11-23",
+    "kind": "Research Briefing",
+    "target": "s43588-026-01073-y",
+    "title": "Richer data improve predictions of T cell receptor binding to specific antigens",
+    "url": "https://www.nature.com/articles/s43588-026-01109-3"
+  },
+  "s41592-026-03406-1": {
+    "date": "2026-11-23",
+    "kind": "News & Views",
+    "target": "s41592-026-03303-7",
+    "title": "Tracking individual birds by their song",
+    "url": "https://www.nature.com/articles/s41592-026-03406-1"
+  },
+  "s41592-026-03309-1": {
+    "date": "2026-11-19",
+    "kind": "Research Briefing",
+    "target": "s41592-026-03310-8",
+    "title": "Space-map is a tool that integrates tissue slices into detailed 3D cell maps",
+    "url": "https://www.nature.com/articles/s41592-026-03309-1"
+  },
+  "s41592-026-03291-8": {
+    "date": "2026-11-16",
+    "kind": "News & Views",
+    "target": "s41592-026-03279-4",
+    "title": "Tracing the genetic roots of cellular identity in tumors",
+    "url": "https://www.nature.com/articles/s41592-026-03291-8"
+  },
+  "s43588-026-01079-6": {
+    "date": "2026-11-13",
+    "kind": "News & Views",
+    "target": "s43588-026-01075-w",
+    "title": "Training reservoirs without looking back",
+    "url": "https://www.nature.com/articles/s43588-026-01079-6"
+  }
+}

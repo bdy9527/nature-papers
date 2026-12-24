@@ -1,0 +1,138 @@
+{
+  "s41592-026-03405-2": {
+    "date": "2026-12-10",
+    "journal": "NMeth",
+    "reason": "实验技术综述：植物单细胞代谢组学工具与实验质控",
+    "title": "Toward plant single-cell metabolomics atlases",
+    "type": "Perspective",
+    "url": "https://www.nature.com/articles/s41592-026-03405-2"
+  },
+  "s41592-026-03386-2": {
+    "date": "2026-12-07",
+    "journal": "NMeth",
+    "reason": "实验技术：单细胞多组学测序方法 TAI-seq，计算仅为常规分析",
+    "title": "Distinct chromatin checkpoints regulate peripheral T cell clonal selection as revealed by single-cell TAI-seq",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03386-2"
+  },
+  "s41592-026-03365-7": {
+    "date": "2026-12-07",
+    "journal": "NMeth",
+    "reason": "实验技术：定向进化筛选 m6A 去甲基化酶蛋白工具",
+    "title": "Directed evolution of an m6A eraser for site-selective epitranscriptome editing",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03365-7"
+  },
+  "s41592-026-03337-x": {
+    "date": "2026-12-07",
+    "journal": "NMeth",
+    "reason": "实验技术：微型显微成像与光遗传刺激仪器",
+    "title": "Miniature macroscope for causal unbiased screening of cortex-wide activity during freely moving behavior",
+    "type": "Brief Communication",
+    "url": "https://www.nature.com/articles/s41592-026-03337-x"
+  },
+  "s41592-026-03329-x": {
+    "date": "2026-12-04",
+    "journal": "NMeth",
+    "reason": "实验技术：膜锚定条形码配体的混池自分泌筛选平台",
+    "title": "Multiplexed pan-soluble ligandome assaying via OASIS",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03329-x"
+  },
+  "s41592-026-03344-y": {
+    "date": "2026-12-04",
+    "journal": "NMeth",
+    "reason": "实验技术：基于事件相机的血流成像显微系统，计算部分为常规定位与追踪",
+    "title": "Event2Flow: scalable imaging of peripheral and cerebral hemodynamics with event-based vision sensors",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03344-y"
+  },
+  "s41592-026-03318-0": {
+    "date": "2026-12-01",
+    "journal": "NMeth",
+    "reason": "实验技术：基于 DNA 的单分子邻近检测（PNA），用于绘制细胞表面蛋白互作网络，计算仅为常规分析。",
+    "title": "Cells as single-molecule protein proximity networks",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03318-0"
+  },
+  "s41592-026-03306-4": {
+    "date": "2026-11-30",
+    "journal": "NMeth",
+    "reason": "实验技术：筛选RNA修饰酶用于记录RNA–蛋白互作与定位的分子工具",
+    "title": "An expanded enzymatic toolkit for recording RNA interaction and localization history",
+    "type": "Resource",
+    "url": "https://www.nature.com/articles/s41592-026-03306-4"
+  },
+  "s41592-026-03382-6": {
+    "date": "2026-11-26",
+    "journal": "NMeth",
+    "reason": "实验技术：玻璃化时用超声激励缓解冷冻电镜取向偏好",
+    "title": "Mitigating preferred orientation in cryo-EM with ultrasonic excitation during vitrification",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03382-6"
+  },
+  "s41592-026-03317-1": {
+    "date": "2026-11-26",
+    "journal": "NMeth",
+    "reason": "实验技术：FFPE 组织制备与染色条件对多重成像影响的系统评估",
+    "title": "Large-scale quantitative assessment of tissue preparation and staining conditions for robust multiplexed imaging of FFPE tissue samples",
+    "type": "Registered Report",
+    "url": "https://www.nature.com/articles/s41592-026-03317-1"
+  },
+  "s41592-026-03302-8": {
+    "date": "2026-11-24",
+    "journal": "NMeth",
+    "reason": "实验技术：区分转录与转录后效应的大规模平行报告基因实验（MPRA）方法",
+    "title": "ISOMPRA enables the disambiguation of transcriptional and post-transcriptional effects of genetic variants",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03302-8"
+  },
+  "s41592-026-03327-z": {
+    "date": "2026-11-20",
+    "journal": "NMeth",
+    "reason": "实验技术综述：干细胞胚胎模型与种间嵌合体研究人脑发育",
+    "title": "A two-platform blueprint for modeling human brain development",
+    "type": "Perspective",
+    "url": "https://www.nature.com/articles/s41592-026-03327-z"
+  },
+  "s41592-026-03314-4": {
+    "date": "2026-11-19",
+    "journal": "NMeth",
+    "reason": "实验技术：经颅超声探头与采集方案，信号处理为常规方法",
+    "title": "4D ultrasound cerebral angiography reveals the hemodynamics of the circle of Willis in primates",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03314-4"
+  },
+  "s41592-026-03345-x": {
+    "date": "2026-11-19",
+    "journal": "NMeth",
+    "reason": "实验技术：有限倾角电子断层成像采集方案，重建用标准反投影",
+    "title": "Scalable electron tomography for connectomics",
+    "type": "Brief Communication",
+    "url": "https://www.nature.com/articles/s41592-026-03345-x"
+  },
+  "s41592-026-03319-z": {
+    "date": "2026-11-16",
+    "journal": "NMeth",
+    "reason": "实验技术：结合 Cas9 编辑、T7 原位转录与单细胞测序的 Superb-seq 实验流程",
+    "title": "Joint single-cell capture of Cas9 edits and transcriptomes reveals on- and off-target effects on gene expression",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03319-z"
+  },
+  "s41592-026-03320-6": {
+    "date": "2026-11-11",
+    "journal": "NMeth",
+    "reason": "实验技术综述：类器官的分子与功能多模态表征方法",
+    "title": "Advancing multimodal tools to decode organoid complexity",
+    "type": "Review Article",
+    "url": "https://www.nature.com/articles/s41592-026-03320-6"
+  },
+  "s41592-026-03296-3": {
+    "date": "2026-11-10",
+    "journal": "NMeth",
+    "reason": "实验技术：基于 MERFISH 的 BCR V 基因成像方法（BCR-MERFISH），计算部分仅为探针设计与常规分析",
+    "title": "In situ profiling of plasma cell clonality with image-based single-cell transcriptomics",
+    "type": "Article",
+    "url": "https://www.nature.com/articles/s41592-026-03296-3"
+  }
+}

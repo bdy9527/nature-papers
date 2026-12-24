@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NMI · NCS · NMeth 论文速览</title>
+  <meta name="description" content="Nature Machine Intelligence、Nature Computational Science、Nature Methods 每日 AI for Science 论文中文速览与筛选存档">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2f5;
+      --border: #e2e6ec;
+      --border-strong: #cdd4de;
+      --text: #161b22;
+      --text-secondary: #4c5664;
+      --text-muted: #707b8a;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --high-bg: #fef2f2;
+      --high-fg: #b91c1c;
+      --high-border: #fecaca;
+      --mid-bg: #ecfdf5;
+      --mid-fg: #047857;
+      --mid-border: #a7f3d0;
+      --low-bg: #f1f5f9;
+      --low-fg: #475569;
+      --low-border: #cbd5e1;
+      --nmi-bg: #eef2ff;
+      --nmi-fg: #3730a3;
+      --ncs-bg: #f0f9ff;
+      --ncs-fg: #0369a1;
+      --nmeth-bg: #fdf4ff;
+      --nmeth-fg: #86198f;
+      --oa-bg: #ecfdf5;
+      --oa-fg: #065f46;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 12px rgba(16, 24, 40, 0.03);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Georgia", "Songti SC", "Noto Serif CJK SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f1318;
+      --surface: #171d25;
+      --surface-subtle: #1f2731;
+      --border: #2a3340;
+      --border-strong: #3a4657;
+      --text: #e6ecf2;
+      --text-secondary: #b0bac7;
+      --text-muted: #828e9e;
+      --accent: #60a5fa;
+      --accent-soft: #1b283d;
+      --high-bg: #3b191d;
+      --high-fg: #fca5a5;
+      --high-border: #7f2d36;
+      --mid-bg: #123128;
+      --mid-fg: #6ee7b7;
+      --mid-border: #1e5c48;
+      --low-bg: #222a35;
+      --low-fg: #cbd5e1;
+      --low-border: #384455;
+      --nmi-bg: #23264d;
+      --nmi-fg: #c7d2fe;
+      --ncs-bg: #132c3d;
+      --ncs-fg: #7dd3fc;
+      --nmeth-bg: #331c38;
+      --nmeth-fg: #f0abfc;
+      --oa-bg: #123128;
+      --oa-fg: #6ee7b7;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .stats-bar strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    button.icon-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    button.icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    section.controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-wrap {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    select.sort-select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .filter-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 44px;
+      letter-spacing: 0.02em;
+    }
+
+    button.pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button.pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    button.pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    button.pill .pill-count {
+      font-size: 0.74rem;
+      opacity: 0.78;
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    label.toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    label.toggle-check input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .options-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button.reset-btn {
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button.reset-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    button.reset-btn[hidden] {
+      display: none;
+    }
+
+    .papers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    article.paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s;
+    }
+
+    article.paper-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-journal-NMI { background: var(--nmi-bg); color: var(--nmi-fg); }
+    .badge-journal-NCS { background: var(--ncs-bg); color: var(--ncs-fg); }
+    .badge-journal-NMeth { background: var(--nmeth-bg); color: var(--nmeth-fg); }
+
+    .badge-rel-高 { background: var(--high-bg); color: var(--high-fg); border: 1px solid var(--high-border); }
+    .badge-rel-中 { background: var(--mid-bg); color: var(--mid-fg); border: 1px solid var(--mid-border); }
+    .badge-rel-低 { background: var(--low-bg); color: var(--low-fg); border: 1px solid var(--low-border); }
+
+    .badge-neutral {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .badge-oa {
+      background: var(--oa-bg);
+      color: var(--oa-fg);
+      font-weight: 500;
+    }
+
+    .meta-date {
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h2.title-zh {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 650;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+    }
+
+    .title-en {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .authors {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    dl.digest {
+      margin: 10px 0 0;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 6px 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    dl.digest dt {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    dl.digest dd {
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    .commentary-box {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      font-size: 0.83rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .commentary-box .comm-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .commentary-box a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .commentary-box a:hover {
+      text-decoration: underline;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      font-size: 0.82rem;
+    }
+
+    .card-footer a.link-btn {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .card-footer a.link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .doi-wrap {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    button.copy-doi {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    button.copy-doi:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .empty-state, .error-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    footer.site-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 18px 12px 48px;
+      }
+      .brand h1 {
+        font-size: 1.35rem;
+      }
+      article.paper-card {
+        padding: 15px 14px;
+      }
+      dl.digest {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      dl.digest dt {
+        margin-top: 6px;
+      }
+      .meta-date {
+        margin-left: 0;
+        width: 100%;
+      }
+      .doi-wrap {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <h1>NMI · NCS · NMeth 论文速览</h1>
+        <p class="subtitle">AI for Science 每日追踪 · 中文结构化摘要与专家点评归档</p>
+        <div class="stats-bar" id="statsBar">正在加载论文数据…</div>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色主题">🌙 深色</button>
+    </header>
+
+    <section class="controls" aria-label="筛选与搜索">
+      <div class="search-row">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="搜索中文标题、英文标题、领域、方法、数据集、作者或 DOI…">
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="排序方式">
+          <option value="published">按发表日期（最新在前）</option>
+          <option value="added">按收录日期（最新在前）</option>
+          <option value="relevance">按相关度（高→低）</option>
+        </select>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-group" id="journalFilters">
+          <span class="filter-label">期刊</span>
+        </div>
+        <div class="filter-group" id="relevanceFilters">
+          <span class="filter-label">相关度</span>
+        </div>
+        <div class="filter-group" id="categoryFilters">
+          <span class="filter-label">类型</span>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="toggle-check">
+          <input type="checkbox" id="oaOnly">
+          <span>仅看开放获取（Open Access）</span>
+        </label>
+        <div class="options-right">
+          <span id="resultCount"></span>
+          <button type="button" class="reset-btn" id="resetBtn" hidden>重置筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="papersContainer" class="papers-list" aria-live="polite"></main>
+
+    <footer class="site-footer">
+      数据源：Nature Machine Intelligence · Nature Computational Science · Nature Methods（自动抓取与去重存档）
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const THEME_KEY = "nature_papers_theme";
+      const REL_RANK = { "高": 3, "中": 2, "低": 1 };
+      const JOURNALS = ["全部", "NMI", "NCS", "NMeth"];
+      const RELEVANCES = ["全部", "高", "中", "低"];
+      const CATEGORIES = [
+        { value: "全部", label: "全部" },
+        { value: "research", label: "研究 (Research)" },
+        { value: "review", label: "综述 (Review)" }
+      ];
+
+      const state = {
+        papers: [],
+        meta: null,
+        search: "",
+        journal: "全部",
+        relevance: "全部",
+        category: "全部",
+        oaOnly: false,
+        sort: "published"
+      };
+
+      const elStats = document.getElementById("statsBar");
+      const elTheme = document.getElementById("themeToggle");
+      const elSearch = document.getElementById("searchInput");
+      const elSort = document.getElementById("sortSelect");
+      const elJournal = document.getElementById("journalFilters");
+      const elRel = document.getElementById("relevanceFilters");
+      const elCat = document.getElementById("categoryFilters");
+      const elOa = document.getElementById("oaOnly");
+      const elResultCount = document.getElementById("resultCount");
+      const elReset = document.getElementById("resetBtn");
+      const elList = document.getElementById("papersContainer");
+
+      function safeHttpsUrl(raw) {
+        if (!raw || typeof raw !== "string") return null;
+        try {
+          const u = new URL(raw, window.location.href);
+          return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        elTheme.textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (_e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (_e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+        elTheme.addEventListener("click", function () {
+          const cur = document.documentElement.getAttribute("data-theme");
+          applyTheme(cur === "dark" ? "light" : "dark");
+        });
+      }
+
+      function formatUpdatedTime(iso) {
+        if (!iso || typeof iso !== "string") return "未知";
+        const m = iso.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+        if (m) return m[1] + " " + m[2] + " SGT";
+        return iso.slice(0, 16);
+      }
+
+      function renderStats() {
+        const total = state.papers.length;
+        const high = state.papers.filter(function (p) { return p.relevance === "高"; }).length;
+        const lastUpdated = state.meta ? formatUpdatedTime(state.meta.last_checked) : "—";
+        elStats.textContent = "";
+
+        const s1 = el("span");
+        s1.append("共 ", el("strong", "", total), " 篇");
+        const s2 = el("span");
+        s2.append("高相关 ", el("strong", "", high), " 篇");
+        const s3 = el("span");
+        s3.append("最近更新 ", el("strong", "", lastUpdated));
+
+        elStats.append(s1, "·", s2, "·", s3);
+      }
+
+      function countBy(field, val) {
+        if (val === "全部") return state.papers.length;
+        return state.papers.filter(function (p) { return p[field] === val; }).length;
+      }
+
+      function buildPillGroup(container, labelText, items, fieldName) {
+        container.textContent = "";
+        container.appendChild(el("span", "filter-label", labelText));
+        items.forEach(function (item) {
+          const val = typeof item === "string" ? item : item.value;
+          const lbl = typeof item === "string" ? item : item.label;
+          const btn = el("button", "pill" + (state[fieldName] === val ? " active" : ""));
+          btn.type = "button";
+          btn.appendChild(document.createTextNode(lbl));
+          const cnt = countBy(fieldName, val);
+          btn.appendChild(el("span", "pill-count", String(cnt)));
+          btn.addEventListener("click", function () {
+            state[fieldName] = val;
+            renderFilters();
+            renderPapers();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderFilters() {
+        buildPillGroup(elJournal, "期刊", JOURNALS, "journal");
+        buildPillGroup(elRel, "相关度", RELEVANCES, "relevance");
+        buildPillGroup(elCat, "类型", CATEGORIES, "category");
+        const dirty = (
+          state.search.trim() !== "" ||
+          state.journal !== "全部" ||
+          state.relevance !== "全部" ||
+          state.category !== "全部" ||
+          state.oaOnly
+        );
+        elReset.hidden = !dirty;
+      }
+
+      function getFilteredPapers() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = state.papers.filter(function (p) {
+          if (state.journal !== "全部" && p.journal !== state.journal) return false;
+          if (state.relevance !== "全部" && p.relevance !== state.relevance) return false;
+          if (state.category !== "全部" && p.category !== state.category) return false;
+          if (state.oaOnly && !p.open_access) return false;
+          if (q) {
+            const hay = [
+              p.title_zh, p.title_en, p.authors, p.field,
+              p.problem, p.experiments, p.relevance_note, p.doi, p.article_id
+            ].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          if (state.sort === "relevance") {
+            const rd = (REL_RANK[b.relevance] || 0) - (REL_RANK[a.relevance] || 0);
+            if (rd !== 0) return rd;
+            return (b.published || "").localeCompare(a.published || "");
+          }
+          if (state.sort === "added") {
+            const ad = (b.added || "").localeCompare(a.added || "");
+            if (ad !== 0) return ad;
+            return (b.published || "").localeCompare(a.published || "");
+          }
+          const pd = (b.published || "").localeCompare(a.published || "");
+          if (pd !== 0) return pd;
+          return (b.added || "").localeCompare(a.added || "");
+        });
+
+        return filtered;
+      }
+
+      function renderCard(p) {
+        const card = el("article", "paper-card");
+
+        const meta = el("div", "card-meta");
+        meta.appendChild(el("span", "badge badge-journal-" + (p.journal || "NMI"), p.journal || "NMI"));
+        if (p.type) meta.appendChild(el("span", "badge badge-neutral", p.type));
+        const rel = p.relevance || "中";
+        meta.appendChild(el("span", "badge badge-rel-" + rel, "相关度 " + rel));
+        if (p.open_access) {
+          meta.appendChild(el("span", "badge badge-oa", "开放获取"));
+        }
+        if (p.basis) {
+          meta.appendChild(el("span", "badge badge-neutral", p.basis));
+        }
+        meta.appendChild(el("span", "meta-date", "发表 " + (p.published || p.added || "")));
+        card.appendChild(meta);
+
+        card.appendChild(el("h2", "title-zh", p.title_zh || p.title_en || p.article_id));
+        if (p.title_en) card.appendChild(el("p", "title-en", p.title_en));
+        if (p.authors) card.appendChild(el("p", "authors", p.authors));
+
+        const isReview = p.category === "review";
+        const dl = el("dl", "digest");
+        const rows = [
+          ["领域", p.field],
+          [isReview ? "主题" : "问题", p.problem],
+          [isReview ? "观点展望" : "实验", p.experiments],
+          ["相关性", p.relevance_note]
+        ];
+        rows.forEach(function (pair) {
+          if (pair[1]) {
+            dl.appendChild(el("dt", "", pair[0]));
+            dl.appendChild(el("dd", "", pair[1]));
+          }
+        });
+        card.appendChild(dl);
+
+        if (Array.isArray(p.commentary) && p.commentary.length > 0) {
+          const cb = el("div", "commentary-box");
+          cb.appendChild(el("span", "comm-title", "专家点评 / 解读"));
+          p.commentary.forEach(function (c) {
+            const href = safeHttpsUrl(c && c.url);
+            const label = (c && c.kind ? "[" + c.kind + "] " : "") + (c && c.title ? c.title : "查看点评");
+            if (href) {
+              const a = el("a", "", label);
+              a.href = href;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              cb.appendChild(a);
+            } else {
+              cb.appendChild(el("span", "", label));
+            }
+          });
+          card.appendChild(cb);
+        }
+
+        const footer = el("div", "card-footer");
+        const natureHref = safeHttpsUrl(p.url);
+        if (natureHref) {
+          const a = el("a", "link-btn", "Nature 原文 ↗");
+          a.href = natureHref;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          footer.appendChild(a);
+        }
+        const preHref = safeHttpsUrl(p.preprint_url);
+        if (preHref) {
+          const a = el("a", "link-btn", "预印本 ↗");
+          a.href = preHref;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          footer.appendChild(a);
+        }
+        if (p.doi) {
+          const dw = el("span", "doi-wrap");
+          dw.appendChild(el("span", "", p.doi));
+          const copyBtn = el("button", "copy-doi", "复制 DOI");
+          copyBtn.type = "button";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(p.doi).then(function () {
+                copyBtn.textContent = "已复制";
+                setTimeout(function () { copyBtn.textContent = "复制 DOI"; }, 1400);
+              }).catch(function () {});
+            }
+          });
+          dw.appendChild(copyBtn);
+          footer.appendChild(dw);
+        }
+        card.appendChild(footer);
+
+        return card;
+      }
+
+      function renderPapers() {
+        const list = getFilteredPapers();
+        elResultCount.textContent = "显示 " + list.length + " / " + state.papers.length + " 篇";
+        elList.textContent = "";
+
+        if (list.length === 0) {
+          elList.appendChild(el("div", "empty-state", "没有符合当前筛选条件的论文，试试清空关键词或放宽筛选项。"));
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        list.forEach(function (p) {
+          frag.appendChild(renderCard(p));
+        });
+        elList.appendChild(frag);
+      }
+
+      function bindEvents() {
+        elSearch.addEventListener("input", function () {
+          state.search = elSearch.value;
+          renderFilters();
+          renderPapers();
+        });
+        elSort.addEventListener("change", function () {
+          state.sort = elSort.value;
+          renderPapers();
+        });
+        elOa.addEventListener("change", function () {
+          state.oaOnly = elOa.checked;
+          renderFilters();
+          renderPapers();
+        });
+        elReset.addEventListener("click", function () {
+          state.search = "";
+          state.journal = "全部";
+          state.relevance = "全部";
+          state.category = "全部";
+          state.oaOnly = false;
+          elSearch.value = "";
+          elOa.checked = false;
+          renderFilters();
+          renderPapers();
+        });
+      }
+
+      async function loadData() {
+        const bust = "?v=" + Date.now();
+        try {
+          const [papersRes, metaRes] = await Promise.all([
+            fetch("./data/papers.json" + bust, { cache: "no-store" }),
+            fetch("./data/meta.json" + bust, { cache: "no-store" })
+          ]);
+          if (!papersRes.ok) throw new Error("HTTP " + papersRes.status + " loading papers.json");
+          const papersMap = await papersRes.json();
+          state.papers = Object.keys(papersMap).map(function (k) {
+            return papersMap[k];
+          }).filter(function (p) { return p && typeof p === "object"; });
+          if (metaRes.ok) {
+            state.meta = await metaRes.json();
+          }
+          renderStats();
+          renderFilters();
+          renderPapers();
+        } catch (err) {
+          elStats.textContent = "加载失败";
+          elList.textContent = "";
+          elList.appendChild(
+            el("div", "error-state", "无法加载 data/papers.json（" + err.message + "）。本地预览请使用 python3 -m http.server 8000 打开。")
+          );
+        }
+      }
+
+      initTheme();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
