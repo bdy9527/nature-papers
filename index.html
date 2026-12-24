@@ -282,28 +282,52 @@
       cursor: pointer;
     }
 
-    .options-right {
+    .toggle-group {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 8px 16px;
     }
 
-    button.reset-btn {
+    .options-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.reset-btn,
+    button.mini-action-btn {
       padding: 3px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: transparent;
-      color: var(--accent);
       font-size: 0.8rem;
       font-family: inherit;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button.reset-btn {
+      color: var(--accent);
+    }
+
+    button.mini-action-btn {
+      color: var(--text-secondary);
     }
 
     button.reset-btn:hover {
       background: var(--accent-soft);
     }
 
-    button.reset-btn[hidden] {
+    button.mini-action-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    button.reset-btn[hidden],
+    button.mini-action-btn[hidden] {
       display: none;
     }
 
@@ -323,6 +347,65 @@
     }
 
     article.paper-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    article.paper-card.is-collapsed {
+      padding: 12px 16px;
+      background: var(--surface-subtle);
+      box-shadow: none;
+      opacity: 0.86;
+      transition: border-color 0.15s, opacity 0.15s, background 0.15s;
+    }
+
+    article.paper-card.is-collapsed:hover {
+      opacity: 1;
+    }
+
+    article.paper-card.is-collapsed .card-meta {
+      margin-bottom: 6px;
+    }
+
+    article.paper-card.is-collapsed h2.title-zh {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 550;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    article.paper-card.is-collapsed h2.title-zh:hover {
+      color: var(--text);
+    }
+
+    article.paper-card.is-collapsed .title-en,
+    article.paper-card.is-collapsed .authors,
+    article.paper-card.is-collapsed dl.digest,
+    article.paper-card.is-collapsed .commentary-box,
+    article.paper-card.is-collapsed .card-footer {
+      display: none;
+    }
+
+    button.collapse-btn {
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    button.collapse-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    article.paper-card.is-collapsed button.collapse-btn {
+      color: var(--accent);
       border-color: var(--border-strong);
     }
 
@@ -567,12 +650,21 @@
       </div>
 
       <div class="options-row">
-        <label class="toggle-check">
-          <input type="checkbox" id="oaOnly">
-          <span>仅看开放获取（Open Access）</span>
-        </label>
+        <div class="toggle-group">
+          <label class="toggle-check">
+            <input type="checkbox" id="oaOnly">
+            <span>仅看开放获取（Open Access）</span>
+          </label>
+          <label class="toggle-check">
+            <input type="checkbox" id="autoCollapseLow" checked>
+            <span>自动折叠低相关</span>
+          </label>
+        </div>
         <div class="options-right">
           <span id="resultCount"></span>
+          <button type="button" class="mini-action-btn" id="expandAllBtn">全部展开</button>
+          <button type="button" class="mini-action-btn" id="collapseNonHighBtn">折叠中/低相关</button>
+          <button type="button" class="mini-action-btn" id="resetCollapseBtn" hidden>重置折叠</button>
           <button type="button" class="reset-btn" id="resetBtn" hidden>重置筛选</button>
         </div>
       </div>
@@ -590,6 +682,8 @@
       "use strict";
 
       const THEME_KEY = "nature_papers_theme";
+      const COLLAPSE_OVERRIDES_KEY = "nature_papers_collapse_overrides_v1";
+      const AUTO_COLLAPSE_LOW_KEY = "nature_papers_auto_collapse_low_v1";
       const REL_RANK = { "高": 3, "中": 2, "低": 1 };
       const JOURNALS = ["全部", "NMI", "NCS", "NMeth"];
       const RELEVANCES = ["全部", "高", "中", "低"];
@@ -607,6 +701,8 @@
         relevance: "全部",
         category: "全部",
         oaOnly: false,
+        autoCollapseLow: true,
+        collapseOverrides: {},
         sort: "published"
       };
 
@@ -618,6 +714,10 @@
       const elRel = document.getElementById("relevanceFilters");
       const elCat = document.getElementById("categoryFilters");
       const elOa = document.getElementById("oaOnly");
+      const elAutoCollapseLow = document.getElementById("autoCollapseLow");
+      const elExpandAll = document.getElementById("expandAllBtn");
+      const elCollapseNonHigh = document.getElementById("collapseNonHighBtn");
+      const elResetCollapse = document.getElementById("resetCollapseBtn");
       const elResultCount = document.getElementById("resultCount");
       const elReset = document.getElementById("resetBtn");
       const elList = document.getElementById("papersContainer");
@@ -762,8 +862,58 @@
         return filtered;
       }
 
+      function initCollapseState() {
+        try {
+          const savedAuto = localStorage.getItem(AUTO_COLLAPSE_LOW_KEY);
+          if (savedAuto === "0") state.autoCollapseLow = false;
+          else if (savedAuto === "1") state.autoCollapseLow = true;
+        } catch (_e) {}
+        elAutoCollapseLow.checked = state.autoCollapseLow;
+
+        try {
+          const raw = localStorage.getItem(COLLAPSE_OVERRIDES_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+              state.collapseOverrides = parsed;
+            }
+          }
+        } catch (_e) {}
+      }
+
+      function saveCollapseOverrides() {
+        try {
+          localStorage.setItem(COLLAPSE_OVERRIDES_KEY, JSON.stringify(state.collapseOverrides));
+        } catch (_e) {}
+      }
+
+      function saveAutoCollapseLow() {
+        try {
+          localStorage.setItem(AUTO_COLLAPSE_LOW_KEY, state.autoCollapseLow ? "1" : "0");
+        } catch (_e) {}
+      }
+
+      function isPaperCollapsed(p) {
+        if (Object.prototype.hasOwnProperty.call(state.collapseOverrides, p.article_id)) {
+          return Boolean(state.collapseOverrides[p.article_id]);
+        }
+        return Boolean(state.autoCollapseLow && p.relevance === "低");
+      }
+
+      function updateCollapseSummary(filteredList) {
+        const list = Array.isArray(filteredList) ? filteredList : getFilteredPapers();
+        const collapsedCount = list.filter(isPaperCollapsed).length;
+        let text = "显示 " + list.length + " / " + state.papers.length + " 篇";
+        if (collapsedCount > 0) {
+          text += "（已折叠 " + collapsedCount + " 篇）";
+        }
+        elResultCount.textContent = text;
+        elResetCollapse.hidden = Object.keys(state.collapseOverrides).length === 0;
+      }
+
       function renderCard(p) {
-        const card = el("article", "paper-card");
+        const collapsed = isPaperCollapsed(p);
+        const card = el("article", "paper-card" + (collapsed ? " is-collapsed" : ""));
 
         const meta = el("div", "card-meta");
         meta.appendChild(el("span", "badge badge-journal-" + (p.journal || "NMI"), p.journal || "NMI"));
@@ -777,9 +927,33 @@
           meta.appendChild(el("span", "badge badge-neutral", p.basis));
         }
         meta.appendChild(el("span", "meta-date", "发表 " + (p.published || p.added || "")));
+
+        const collapseBtn = el("button", "collapse-btn", collapsed ? "展开" : "折叠");
+        collapseBtn.type = "button";
+        collapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        collapseBtn.title = collapsed ? "展开此论文" : "折叠此论文";
+        function toggleThisCard() {
+          const cur = card.classList.contains("is-collapsed");
+          const next = !cur;
+          state.collapseOverrides[p.article_id] = next;
+          saveCollapseOverrides();
+          card.classList.toggle("is-collapsed", next);
+          collapseBtn.textContent = next ? "展开" : "折叠";
+          collapseBtn.setAttribute("aria-expanded", next ? "false" : "true");
+          collapseBtn.title = next ? "展开此论文" : "折叠此论文";
+          updateCollapseSummary();
+        }
+        collapseBtn.addEventListener("click", toggleThisCard);
+        meta.appendChild(collapseBtn);
         card.appendChild(meta);
 
-        card.appendChild(el("h2", "title-zh", p.title_zh || p.title_en || p.article_id));
+        const titleEl = el("h2", "title-zh", p.title_zh || p.title_en || p.article_id);
+        titleEl.addEventListener("click", function () {
+          if (card.classList.contains("is-collapsed")) {
+            toggleThisCard();
+          }
+        });
+        card.appendChild(titleEl);
         if (p.title_en) card.appendChild(el("p", "title-en", p.title_en));
         if (p.authors) card.appendChild(el("p", "authors", p.authors));
 
@@ -858,7 +1032,7 @@
 
       function renderPapers() {
         const list = getFilteredPapers();
-        elResultCount.textContent = "显示 " + list.length + " / " + state.papers.length + " 篇";
+        updateCollapseSummary(list);
         elList.textContent = "";
 
         if (list.length === 0) {
@@ -885,6 +1059,34 @@
         elOa.addEventListener("change", function () {
           state.oaOnly = elOa.checked;
           renderFilters();
+          renderPapers();
+        });
+        elAutoCollapseLow.addEventListener("change", function () {
+          state.autoCollapseLow = elAutoCollapseLow.checked;
+          saveAutoCollapseLow();
+          renderPapers();
+        });
+        elExpandAll.addEventListener("click", function () {
+          const list = getFilteredPapers();
+          list.forEach(function (p) {
+            state.collapseOverrides[p.article_id] = false;
+          });
+          saveCollapseOverrides();
+          renderPapers();
+        });
+        elCollapseNonHigh.addEventListener("click", function () {
+          const list = getFilteredPapers();
+          list.forEach(function (p) {
+            if (p.relevance !== "高") {
+              state.collapseOverrides[p.article_id] = true;
+            }
+          });
+          saveCollapseOverrides();
+          renderPapers();
+        });
+        elResetCollapse.addEventListener("click", function () {
+          state.collapseOverrides = {};
+          saveCollapseOverrides();
           renderPapers();
         });
         elReset.addEventListener("click", function () {
@@ -928,6 +1130,7 @@
       }
 
       initTheme();
+      initCollapseState();
       bindEvents();
       loadData();
     })();
