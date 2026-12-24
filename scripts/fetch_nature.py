@@ -144,14 +144,38 @@ def parse_article_page(page_html: str, url: str) -> dict:
     # Commentary target links (for News & Views / Research Briefing)
     body_m = re.search(r'class="c-article-body"[^>]*>(.*?)</article>', page_html, flags=re.S | re.I)
     body_html = body_m.group(1) if body_m else page_html
+
+    # Prefer extracting full <section data-title="..."> blocks for OA body text
+    # so nested </article> cards inside recommendations do not prematurely truncate content.
+    sections = re.findall(
+        r'<section[^>]*data-title="([^"]+)"[^>]*>(.*?)</section>',
+        page_html,
+        flags=re.S | re.I,
+    )
+    preferred_titles = ("main", "introduction", "results", "discussion", "methods", "summary", "abstract")
+    kept_parts = []
+    if sections:
+        for stitle, sbody in sections:
+            tl = stitle.strip().lower()
+            if any(tl.startswith(pt) for pt in preferred_titles) and "references" not in tl and "similar" not in tl:
+                txt = strip_tags(sbody)
+                if txt:
+                    kept_parts.append(f"[{stitle.strip()}] {txt}")
+    full_section_html = " ".join(sbody for _, sbody in sections) if sections else ""
+    link_scan_html = full_section_html if len(full_section_html) > len(body_html) else body_html
     target_ids = sorted(set(
-        re.findall(r"nature\.com/articles/(s(?:42256|43588|41592)-\d{3}-\d{5}-[0-9a-zA-Z]+)", body_html)
+        re.findall(r"nature\.com/articles/(s(?:42256|43588|41592)-\d{3}-\d{5}-[0-9a-zA-Z]+)", link_scan_html)
     ))
     target_ids = [t for t in target_ids if t != article_id]
 
-    body_text = strip_tags(body_html)
-    # Keep concise cap for context safety
-    excerpt = body_text[:10000] if open_access else abstract
+    if open_access:
+        if kept_parts:
+            excerpt = "\n\n".join(kept_parts)[:12000]
+        else:
+            body_text = strip_tags(body_html)
+            excerpt = (body_text if len(body_text) > len(abstract) else abstract)[:12000]
+    else:
+        excerpt = abstract
 
     return {
         "article_id": article_id,

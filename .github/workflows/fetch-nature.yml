@@ -1,0 +1,39 @@
+name: Fetch Nature Papers Inbox
+
+on:
+  schedule:
+    # 00:40 UTC = 08:40 Asia/Singapore (before Antigravity Cloud 09:00 SGT summarizer)
+    - cron: "40 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch unseen Nature NMI/NCS/NMeth items
+        run: python3 scripts/fetch_inbox.py --days 10
+
+      - name: Commit and push data/inbox.json if changed
+        run: |
+          if [ -n "$(git status --porcelain data/inbox.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/inbox.json
+            git commit -m "chore: fetch nature inbox $(TZ=Asia/Singapore date +%Y-%m-%d)"
+            git push origin HEAD:main
+          else
+            echo "data/inbox.json unchanged; skipping commit."
+          fi
