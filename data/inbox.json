@@ -1,8 +1,51 @@
 {
-  "fetched_at_sgt": "2026-12-24T10:29:42+08:00",
-  "today_sgt": "2026-12-24",
-  "cutoff_sgt": "2026-12-15",
-  "listing_errors": [],
+  "fetched_at_sgt": "2026-12-25T14:58:29+08:00",
+  "today_sgt": "2026-12-25",
+  "cutoff_sgt": "2026-12-16",
+  "listing_errors": [
+    {
+      "journal": "NMI",
+      "section": "research",
+      "page": 1,
+      "url": "https://www.nature.com/natmachintell/research-articles",
+      "error": "HTTP Error 503: Backend is unhealthy"
+    },
+    {
+      "journal": "NCS",
+      "section": "research",
+      "page": 1,
+      "url": "https://www.nature.com/natcomputsci/research-articles",
+      "error": "HTTP Error 503: Backend is unhealthy"
+    },
+    {
+      "journal": "NMeth",
+      "section": "research",
+      "page": 1,
+      "url": "https://www.nature.com/nmeth/research-articles",
+      "error": "HTTP Error 503: Backend is unhealthy"
+    },
+    {
+      "journal": "NMI",
+      "section": "review",
+      "page": 1,
+      "url": "https://www.nature.com/natmachintell/reviews-and-analysis",
+      "error": "HTTP Error 503: Backend is unhealthy"
+    },
+    {
+      "journal": "NCS",
+      "section": "review",
+      "page": 1,
+      "url": "https://www.nature.com/natcomputsci/reviews-and-analysis",
+      "error": "HTTP Error 503: Backend is unhealthy"
+    },
+    {
+      "journal": "NMeth",
+      "section": "review",
+      "page": 1,
+      "url": "https://www.nature.com/nmeth/reviews-and-analysis",
+      "error": "HTTP Error 503: Backend is unhealthy"
+    }
+  ],
   "new_candidates": [],
   "new_commentaries": []
 }
