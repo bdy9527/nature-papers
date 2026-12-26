@@ -1,7 +1,7 @@
 # 云端定时任务 Prompt（两阶段架构：离线读取 `data/inbox.json`）
 
 本仓库采用**两阶段纯云端架构**（电脑关机也可稳定运行）：
-1. **GitHub Actions（每天新加坡时间 08:40）**：联网运行 `scripts/fetch_inbox.py`，把三刊最近 10 天内未收录的候选论文（含摘要/开放获取正文/预印本摘要）与专家点评抓取到仓库的 **`data/inbox.json`** 并提交到 `main`。
+1. **GitHub Actions（每天新加坡时间 05:17 与 07:37）**：联网运行 `scripts/fetch_inbox.py`，把三刊最近 10 天内未收录的候选论文（含摘要/开放获取正文/预印本摘要）与专家点评抓取到仓库的 **`data/inbox.json`** 并提交到 `main`。
 2. **Antigravity Cloud Automation（每天新加坡时间 09:00）**：**完全离线**读取 `data/inbox.json`，完成 *Nature Methods* 过滤、中文三段结构化摘要、专家点评挂载，更新 `data/*.json` 并清空 `data/inbox.json`，提交推送到 `main`（自动更新 `https://bdy9527.github.io/nature-papers/`）。
 
 ---
@@ -17,7 +17,7 @@
 
 ## 数据文件（当前仓库 `data/` 目录）
 
-1. `data/inbox.json`（输入队列，由 GitHub Actions 每天 08:40 SGT 写入）：
+1. `data/inbox.json`（输入队列，由 GitHub Actions 每天 05:17 与 07:37 SGT 写入）：
    - `fetched_at_sgt`、`today_sgt`、`cutoff_sgt`
    - `listing_errors`：本次抓取失败的列表页数组（若为空则全部成功）
    - `new_candidates`：未收录的候选论文数组，每项含 `journal`、`section`、`article_id`、`doi`、`url`、`title`、`type`、`published`、`open_access`、`authors`、`teaser`、`abstract`、`body_excerpt`、`preprint_url`、`preprint_excerpt`（如有）、`fetch_error`（如有）

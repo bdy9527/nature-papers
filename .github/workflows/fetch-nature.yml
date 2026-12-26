@@ -2,12 +2,18 @@ name: Fetch Nature Papers Inbox
 
 on:
   schedule:
-    # 00:40 UTC = 08:40 Asia/Singapore (before Antigravity Cloud 09:00 SGT summarizer)
-    - cron: "40 0 * * *"
+    # Off-peak UTC slots (avoiding 00:xx UTC GitHub Actions congestion)
+    # 21:17 UTC = 05:17 SGT; 23:37 UTC = 07:37 SGT (both before 09:00 SGT summarizer)
+    - cron: "17 21 * * *"
+    - cron: "37 23 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: fetch-nature-inbox
+  cancel-in-progress: false
 
 jobs:
   fetch:
@@ -24,7 +30,12 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch unseen Nature NMI/NCS/NMeth items
-        run: python3 scripts/fetch_inbox.py --days 10
+        id: fetch_step
+        run: |
+          set +e
+          python3 scripts/fetch_inbox.py --days 10
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push data/inbox.json if changed
         run: |
@@ -37,3 +48,9 @@ jobs:
           else
             echo "data/inbox.json unchanged; skipping commit."
           fi
+
+      - name: Fail job if fetch script failed
+        if: steps.fetch_step.outputs.exit_code != '0'
+        run: |
+          echo "fetch_inbox.py exited with code ${{ steps.fetch_step.outputs.exit_code }} (all listings failed)."
+          exit "${{ steps.fetch_step.outputs.exit_code }}"

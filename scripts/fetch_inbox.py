@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 from datetime import datetime, timedelta, timezone
 
@@ -23,6 +24,10 @@ if SCRIPT_DIR not in sys.path:
 import fetch_nature  # noqa: E402
 
 SGT = timezone(timedelta(hours=8))
+
+LISTING_RETRY_BACKOFFS = (5, 15, 30)
+ARTICLE_RETRY_BACKOFFS = (3, 10)
+REQUEST_DELAY_SECS = 0.8
 
 CAND_TYPES = {
     "Article",
@@ -61,10 +66,15 @@ def load_seen_ids(data_dir: str) -> set[str]:
     return seen
 
 
-def fetch_listing_with_retry(journal: str, section: str, base_url: str, page: int, cutoff_date) -> tuple[list[dict], bool, str | None]:
+def fetch_listing_with_retry(
+    journal: str, section: str, base_url: str, page: int, cutoff_date
+) -> tuple[list[dict], bool, str | None]:
     url = base_url if page == 1 else f"{base_url}?searchType=journalSearch&sort=PubDate&page={page}"
     last_err = None
-    for _attempt in range(2):
+    max_attempts = len(LISTING_RETRY_BACKOFFS) + 1
+    for attempt in range(max_attempts):
+        if attempt > 0:
+            time.sleep(LISTING_RETRY_BACKOFFS[attempt - 1])
         try:
             page_html = fetch_nature.fetch_html(url)
             items = fetch_nature.parse_listing(page_html, journal, section)
@@ -116,7 +126,10 @@ def enrich_item(item: dict) -> dict:
     enriched = dict(item)
     url = item["url"]
     last_err = None
-    for _attempt in range(2):
+    max_attempts = len(ARTICLE_RETRY_BACKOFFS) + 1
+    for attempt in range(max_attempts):
+        if attempt > 0:
+            time.sleep(ARTICLE_RETRY_BACKOFFS[attempt - 1])
         try:
             page_html = fetch_nature.fetch_html(url, timeout=25)
             details = fetch_nature.parse_article_page(page_html, url)
@@ -148,6 +161,45 @@ def enrich_item(item: dict) -> dict:
     return enriched
 
 
+def index_unseen_items(items, seen: set[str]) -> dict[str, dict]:
+    indexed: dict[str, dict] = {}
+    if not isinstance(items, list):
+        return indexed
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        aid = it.get("article_id", "")
+        if aid and aid not in seen:
+            indexed[aid] = it
+    return indexed
+
+
+def merge_enriched(
+    fresh_items_by_id: dict[str, dict],
+    prev_items_by_id: dict[str, dict],
+) -> list[dict]:
+    merged: dict[str, dict] = {}
+    # Start with previously fetched unseen items so transient failures never lose queued items.
+    for aid, prev_it in prev_items_by_id.items():
+        merged[aid] = prev_it
+
+    for aid, raw_it in fresh_items_by_id.items():
+        prev_it = prev_items_by_id.get(aid)
+        if prev_it and not prev_it.get("fetch_error") and (prev_it.get("abstract") or prev_it.get("body_excerpt")):
+            merged[aid] = prev_it
+            continue
+        time.sleep(REQUEST_DELAY_SECS)
+        enriched = enrich_item(raw_it)
+        if enriched.get("fetch_error") and prev_it and not prev_it.get("fetch_error"):
+            merged[aid] = prev_it
+        else:
+            merged[aid] = enriched
+
+    result = list(merged.values())
+    result.sort(key=lambda x: (x.get("published", ""), x.get("article_id", "")), reverse=True)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description="Fetch unseen Nature papers into data/inbox.json.")
     parser.add_argument("--days", type=int, default=10, help="Lookback window in days (default: 10).")
@@ -161,17 +213,28 @@ def main():
     cutoff_date = today_date - timedelta(days=max(args.days - 1, 0))
 
     seen = load_seen_ids(args.data_dir)
+    prev_inbox = load_json(out_path, {})
+    if not isinstance(prev_inbox, dict):
+        prev_inbox = {}
+    prev_candidates = index_unseen_items(prev_inbox.get("new_candidates"), seen)
+    prev_commentaries = index_unseen_items(prev_inbox.get("new_commentaries"), seen)
+
     listing_errors = []
+    succeeded_listings = 0
     candidates_by_id = {}
     commentaries_by_id = {}
 
-    for journal, section, base_url in fetch_nature.LISTINGS:
+    for idx, (journal, section, base_url) in enumerate(fetch_nature.LISTINGS):
+        if idx > 0:
+            time.sleep(REQUEST_DELAY_SECS)
         items_p1, all_within, err = fetch_listing_with_retry(journal, section, base_url, 1, cutoff_date)
         if err:
             listing_errors.append({"journal": journal, "section": section, "page": 1, "url": base_url, "error": err})
             continue
+        succeeded_listings += 1
         collected = list(items_p1)
         if all_within:
+            time.sleep(REQUEST_DELAY_SECS)
             items_p2, _aw2, err2 = fetch_listing_with_retry(journal, section, base_url, 2, cutoff_date)
             if err2:
                 listing_errors.append({"journal": journal, "section": section, "page": 2, "url": base_url, "error": err2})
@@ -188,12 +251,31 @@ def main():
             elif atype in COMM_TYPES:
                 commentaries_by_id.setdefault(aid, it)
 
-    new_candidates = [enrich_item(it) for it in candidates_by_id.values()]
-    new_commentaries = [enrich_item(it) for it in commentaries_by_id.values()]
+    all_listings_failed = succeeded_listings == 0
+    prev_clean_today = (
+        prev_inbox.get("today_sgt") == today_date.isoformat()
+        and not prev_inbox.get("listing_errors")
+    )
 
-    # Sort newest published first
-    new_candidates.sort(key=lambda x: (x.get("published", ""), x.get("article_id", "")), reverse=True)
-    new_commentaries.sort(key=lambda x: (x.get("published", ""), x.get("article_id", "")), reverse=True)
+    if all_listings_failed and prev_clean_today:
+        print(
+            json.dumps(
+                {
+                    "output": out_path,
+                    "fetched_at_sgt": now_sgt.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+                    "seen_ids": len(seen),
+                    "listing_errors": len(listing_errors),
+                    "preserved_previous_clean_inbox": True,
+                    "new_candidates": len(prev_candidates),
+                    "new_commentaries": len(prev_commentaries),
+                },
+                ensure_ascii=False,
+            )
+        )
+        sys.exit(2)
+
+    new_candidates = merge_enriched(candidates_by_id, prev_candidates)
+    new_commentaries = merge_enriched(commentaries_by_id, prev_commentaries)
 
     inbox = {
         "fetched_at_sgt": now_sgt.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
@@ -214,6 +296,7 @@ def main():
                 "output": out_path,
                 "fetched_at_sgt": inbox["fetched_at_sgt"],
                 "seen_ids": len(seen),
+                "succeeded_listings": succeeded_listings,
                 "listing_errors": len(listing_errors),
                 "new_candidates": len(new_candidates),
                 "new_commentaries": len(new_commentaries),
@@ -221,6 +304,9 @@ def main():
             ensure_ascii=False,
         )
     )
+
+    if all_listings_failed:
+        sys.exit(2)
 
 
 if __name__ == "__main__":
